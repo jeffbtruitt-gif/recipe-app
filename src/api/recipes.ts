@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import type { Recipe, RecipeInput } from '@/types/recipe';
+import type { Nutrition, Recipe, RecipeInput } from '@/types/recipe';
 
 interface RawStep {
   id: string;
@@ -33,6 +33,7 @@ function toRecipe(row: {
   is_favorite: boolean;
   total_minutes: number | null;
   time_note: string | null;
+  nutrition?: unknown;
   created_at: string;
   updated_at: string;
   recipe_ingredients: {
@@ -59,6 +60,7 @@ function toRecipe(row: {
     isFavorite: row.is_favorite,
     totalMinutes: row.total_minutes,
     timeNote: row.time_note,
+    nutrition: (row.nutrition as Nutrition | null) ?? null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     ingredients: [...row.recipe_ingredients]
@@ -100,7 +102,7 @@ function toRecipe(row: {
 
 const SELECT = `
   id, title, source_url, description, servings, prep_time, cook_time, total_time,
-  image_url, tags, notes, is_favorite, total_minutes, time_note, created_at, updated_at,
+  image_url, tags, notes, is_favorite, total_minutes, time_note, nutrition, created_at, updated_at,
   recipe_ingredients ( id, position, group_label, amount, item ),
   recipe_phases (
     id, position, name, meta,

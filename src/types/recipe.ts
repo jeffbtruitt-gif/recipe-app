@@ -37,6 +37,23 @@ export interface Comment {
   createdAt: string;
 }
 
+export interface Nutrition {
+  servingSize?: string;
+  servingsPerRecipe?: string;
+  calories?: number;
+  totalFatG?: number;
+  saturatedFatG?: number;
+  cholesterolMg?: number;
+  sodiumMg?: number;
+  totalCarbsG?: number;
+  totalSugarsG?: number;
+  addedSugarsG?: number;
+  proteinG?: number;
+  /** Shown as a bold warning line at the bottom of the label. */
+  alcohol?: string;
+  footnote?: string;
+}
+
 export interface Recipe {
   id: string;
   title: string;
@@ -52,6 +69,7 @@ export interface Recipe {
   isFavorite: boolean;
   totalMinutes: number | null;
   timeNote: string | null;
+  nutrition: Nutrition | null;
   createdAt: string;
   updatedAt: string;
   ingredients: Ingredient[];

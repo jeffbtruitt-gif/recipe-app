@@ -224,7 +224,11 @@ redeploy the function.
 
 - `recipe_recipes` — title, source_url, description, servings, prep_time,
   cook_time, total_time, image_url, tags[], notes (newline-separated tips),
-  is_favorite, total_minutes, time_note
+  is_favorite, total_minutes, time_note, nutrition (optional jsonb: servingSize,
+  servingsPerRecipe, calories, totalFatG, saturatedFatG, cholesterolMg, sodiumMg,
+  totalCarbsG, totalSugarsG, addedSugarsG, proteinG, alcohol, footnote — shown as a
+  Nutrition Facts panel above the Cook's Log when present; `alcohol` is a bold
+  warning line)
 - `recipe_ingredients` — recipe_id, position, group_label, amount, item (the
   flat "Everything you need" list)
 - `recipe_phases` — recipe_id, position, name, meta

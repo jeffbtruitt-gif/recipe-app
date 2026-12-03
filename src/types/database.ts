@@ -29,6 +29,7 @@ export interface Database {
           is_favorite: boolean;
           total_minutes: number | null;
           time_note: string | null;
+          nutrition: unknown;
           created_at: string;
           updated_at: string;
         };
@@ -47,6 +48,7 @@ export interface Database {
           is_favorite?: boolean;
           total_minutes?: number | null;
           time_note?: string | null;
+          nutrition?: unknown;
         };
         Update: Partial<Database['public']['Tables']['recipe_recipes']['Insert']>;
         Relationships: EmptyRelationships;

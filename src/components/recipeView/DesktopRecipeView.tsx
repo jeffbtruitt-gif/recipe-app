@@ -11,6 +11,7 @@ import EditRecipeDialog from '@/components/EditRecipeDialog';
 import PhotoControls from './PhotoControls';
 import RecipeTags from './RecipeTags';
 import ShareButton from './ShareButton';
+import NutritionFacts from './NutritionFacts';
 import {
   ink,
   ink40,
@@ -463,6 +464,8 @@ export default function DesktopRecipeView({
               </div>
             </div>
           )}
+
+          {recipe.nutrition && <NutritionFacts nutrition={recipe.nutrition} padding="34px 44px 0" />}
 
           <RecipeComments recipeId={recipe.id} padding="34px 44px 44px" />
         </div>
