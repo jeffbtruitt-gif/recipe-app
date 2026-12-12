@@ -70,6 +70,8 @@ export interface Recipe {
   totalMinutes: number | null;
   timeNote: string | null;
   nutrition: Nutrition | null;
+  /** Extra photos shown in the "Photos" strip (full URLs or paths under public/). */
+  photos: string[];
   createdAt: string;
   updatedAt: string;
   ingredients: Ingredient[];

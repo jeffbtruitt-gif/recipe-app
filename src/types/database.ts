@@ -30,6 +30,7 @@ export interface Database {
           total_minutes: number | null;
           time_note: string | null;
           nutrition: unknown;
+          photos: string[] | null;
           created_at: string;
           updated_at: string;
         };
@@ -49,6 +50,7 @@ export interface Database {
           total_minutes?: number | null;
           time_note?: string | null;
           nutrition?: unknown;
+          photos?: string[] | null;
         };
         Update: Partial<Database['public']['Tables']['recipe_recipes']['Insert']>;
         Relationships: EmptyRelationships;

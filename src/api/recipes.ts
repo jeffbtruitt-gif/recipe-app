@@ -34,6 +34,7 @@ function toRecipe(row: {
   total_minutes: number | null;
   time_note: string | null;
   nutrition?: unknown;
+  photos?: string[] | null;
   created_at: string;
   updated_at: string;
   recipe_ingredients: {
@@ -61,6 +62,7 @@ function toRecipe(row: {
     totalMinutes: row.total_minutes,
     timeNote: row.time_note,
     nutrition: (row.nutrition as Nutrition | null) ?? null,
+    photos: row.photos ?? [],
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     ingredients: [...row.recipe_ingredients]
@@ -102,7 +104,7 @@ function toRecipe(row: {
 
 const SELECT = `
   id, title, source_url, description, servings, prep_time, cook_time, total_time,
-  image_url, tags, notes, is_favorite, total_minutes, time_note, nutrition, created_at, updated_at,
+  image_url, tags, notes, is_favorite, total_minutes, time_note, nutrition, photos, created_at, updated_at,
   recipe_ingredients ( id, position, group_label, amount, item ),
   recipe_phases (
     id, position, name, meta,

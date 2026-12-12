@@ -12,6 +12,7 @@ import PhotoControls from './PhotoControls';
 import RecipeTags from './RecipeTags';
 import ShareButton from './ShareButton';
 import NutritionFacts from './NutritionFacts';
+import RecipePhotos from './RecipePhotos';
 import {
   ink,
   ink40,
@@ -464,6 +465,8 @@ export default function DesktopRecipeView({
               </div>
             </div>
           )}
+
+          {recipe.photos.length > 0 && <RecipePhotos photos={recipe.photos} title={recipe.title} padding="34px 44px 0" size={260} />}
 
           {recipe.nutrition && <NutritionFacts nutrition={recipe.nutrition} padding="34px 44px 0" />}
 

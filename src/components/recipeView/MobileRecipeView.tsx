@@ -12,6 +12,7 @@ import PhotoControls from './PhotoControls';
 import RecipeTags from './RecipeTags';
 import ShareButton from './ShareButton';
 import NutritionFacts from './NutritionFacts';
+import RecipePhotos from './RecipePhotos';
 import {
   ink,
   ink40,
@@ -361,6 +362,8 @@ export default function MobileRecipeView({
             </div>
           </div>
         )}
+
+        {recipe.photos.length > 0 && <RecipePhotos photos={recipe.photos} title={recipe.title} padding="26px 24px 0" size={200} />}
 
         {recipe.nutrition && <NutritionFacts nutrition={recipe.nutrition} padding="26px 24px 0" />}
 
