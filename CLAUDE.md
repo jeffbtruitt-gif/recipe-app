@@ -228,8 +228,9 @@ redeploy the function.
   servingsPerRecipe, calories, totalFatG, saturatedFatG, cholesterolMg, sodiumMg,
   totalCarbsG, totalSugarsG, addedSugarsG, proteinG, alcohol, footnote — shown as a
   Nutrition Facts panel above the Cook's Log when present; `alcohol` is a bold
-  warning line), photos (text[], default '{}': extra photos shown as a
-  "Photos" strip above Nutrition Facts by `RecipePhotos`; entries are full URLs or
+  warning line), photos (text[], default '{}': extra photos that follow
+  `image_url` in the swipeable hero (`HeroGallery`: swipe on phone, arrows on
+  desktop, dots + "1 / N" counter; PhotoControls still only changes `image_url`); entries are full URLs or
   paths under `public/`, e.g. `recipe-photos/trudawg-nog-bottle.jpg`, resolved
   against the base URL. No in-app upload for these yet — add files to
   `public/recipe-photos/` and append the path via SQL)
